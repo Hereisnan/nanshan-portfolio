@@ -8,7 +8,7 @@ a:focus-visible,button:focus-visible {outline:2px dashed currentColor;outline-of
 header,footer,.design,.cover,.sketches,.world,#film {width:min(88%,1360px);margin:auto}
 header,footer {display:flex;justify-content:space-between;font-size:16px;padding:28px 0}
 .cover,.sketches,.design,.spread {display:grid;align-items:center}
-.cover {grid-template-columns:46% 54%;min-height:calc(100svh - 84px);padding:2vh 0 9vh}
+.cover {grid-template-columns:46% 54%;min-height:calc(100svh - 84px);padding:2vh 0 3vh}
 small {font: 12px/1.6 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#efbd90}
 h1,h2,h3 {font-weight:400;line-height:1.1}
 h1 {font-size:clamp(46px,6vw,94px);text-transform:uppercase;letter-spacing:.045em;margin:.3em 0;border-bottom:1px solid #eee8;padding-bottom:.25em;width:fit-content}
@@ -19,17 +19,32 @@ blockquote {margin:1.3em 0 2em;font-size:clamp(21px,2vw,32px);font-style:italic;
 .moon {width:92%;top:0;left:4%}
 .writer {height:88%;bottom:0;left:0}
 .camera {height:88%;bottom:0;right:6%}
-.paper {background:#fffcf5;color:#302720}
-.sketches {grid-template-columns:24% 42% 24%;gap:5%;padding:6vw 0}
+.paper {
+  --flock: clamp(235px, 32vw, 490px);
+  background:
+    radial-gradient(ellipse 46% 47% at 12% 54%, #ba785639, transparent),
+    radial-gradient(ellipse 48% 47% at 88% 54%, #779edf42, transparent),
+    linear-gradient(transparent, #29354b99 26%, #202638ea 54%, #232e43ad 76%, transparent);
+}
+.paper::before {
+  content:"";
+  display:block;
+  width:var(--flock);
+  aspect-ratio: 2.27;
+  margin:auto;
+  background:url(assets/moon/birds.webp) center 66% / 100% auto no-repeat;
+  opacity:.88;
+}
+.sketches {grid-template-columns:24% 42% 24%;gap:5%;padding:2vw 0 6vw}
 .sketches img,.spread img,figure img,video {width:100%;display:block}
-.paper small {color:#8e4625}
+
 h2 {font-size:clamp(34px,3.8vw,60px);margin:.35em 0 .7em}
 .palette {height:22px;width:228px}
 .palette {background:linear-gradient(90deg,#5d5350 16.67%,#da8051 16.67% 33.33%,#e3b88c 33.33% 50%,#93afe6 50% 66.67%,#839fa0 66.67% 83.33%,#ddd384 83.33%);mask:radial-gradient(circle,#000 10px,transparent 11px) 0 0/38px 100%}
 .design,.world,#film {padding:clamp(60px,8vw,135px) 0}
 .design {grid-template-columns:35% 59%;gap:6%}
 figure {margin:0}
-figcaption {display:flex;gap:6%;justify-content:center;margin-top:1em}
+figcaption {display:flex;flex-wrap:wrap;gap:6px 4%;justify-content:center;margin-top:1em}
 button {font:inherit;border:none;cursor:pointer;background:none;padding:6px 0;border-bottom:1px solid transparent}
 button[aria-pressed=true],button:hover {color:#efbd90;border-color:currentColor}
 .world {border-block:1px solid #fff4}
@@ -45,10 +60,10 @@ video,figure img,.spread img {aspect-ratio:16/9;background:#000}
   h1,blockquote {margin-inline:auto}
   h1 {font-size:10vw}
   blockquote {margin-block:.8em}
-  .sketches {grid-template-columns:1fr 1fr;gap:24px;padding:56px 0}
+  .sketches {grid-template-columns:1fr 1fr;gap:24px;padding:32px 0 56px}
   .sketches article {grid-row:1;grid-column:1/-1}
   .sketches img {width:80%;max-width:205px;justify-self:center}
   header,footer,button {font-size:14px}
   small {font-size:10px;letter-spacing:.12em}
-  figcaption {gap:5%}
+  figcaption {gap:5px 5%}
 }
