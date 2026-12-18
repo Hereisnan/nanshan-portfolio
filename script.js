@@ -18,7 +18,11 @@ const pages = {
     ],
   ],
   "Software Development": [
-    ["IrrigMSU", "A Flutter app that helps Michigan farmers plan irrigation."],
+    [
+      "IrrigMSU",
+      "A Flutter app that helps Michigan farmers plan irrigation.",
+      "https://www.canr.msu.edu/videos/msu-irrigation-scheduling-app-getting-started",
+    ],
     [
       "Desktop Pet",
       "A little desktop companion built with Godot, with animated expressions and a music player.",
@@ -146,6 +150,10 @@ $("nav").onclick = (e) => {
     if (href) {
       const link = document.createElement("a");
       link.href = href;
+      if (link.origin !== location.origin) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
       link.textContent = name;
       h.append(link);
     } else {
