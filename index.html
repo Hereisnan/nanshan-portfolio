@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nanshan - Programmer, Creator, Storyteller</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+    <script defer src="mascot.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div id="group">
+        <button id="trigger" aria-expanded="false" aria-controls="menu">
+          Projects
+          <svg viewBox="0 0 16 10">
+            <path
+              d="M1 1Q5 5 8 8L15 1"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+            />
+          </svg>
+        </button>
+        <div id="menu" hidden></div>
+      </div>
+      <button>Commissions</button><button>Contact Me</button>
+    </nav>
+    <main>
+      <button id="pet" aria-label="Make Nanshan’s mascot jump">
+        <svg
+          viewBox="0 0 340 214"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            id="shadow"
+            fill="#e9e5dc"
+            stroke="none"
+            d="M107 194Q132 186 190 189Q252 191 224 198Q174 204 120 199Q96 197 107 194"
+          />
+          <path
+            d="M63 101l-15-10m11 28-21 1m27 17-13 9m221-50 13-12m-8 29 22-3m-19 22 13 6"
+          />
+          <path
+            fill="#ef533c"
+            stroke="#ef533c"
+            stroke-width="1.6"
+            d="M254 41Q254 56 267 57Q254 61 254 74Q252 60 240 59Q252 55 254 41ZM71 162Q72 172 81 173Q72 176 71 184Q69 175 62 174Q70 172 71 162Z"
+          />
+        </svg>
+        <canvas
+          id="mascot"
+          width="32"
+          height="32"
+          aria-label="Nanshan"
+        ></canvas>      
+      </button>
+      <h1>
+        Hi, I'm Nanshan!
+        <!-- <span
+          >Nanshan<svg viewBox="0 0 130 11">
+            <path
+              d="M3 8 Q59 -1 126 5"
+              fill="none"
+              stroke="#ed5038"
+              stroke-width="4"
+              stroke-linecap="round"
+            /></svg></span> -->
+      </h1>
+      <p class="tag">Programmer <b>/</b> Creator <b>/</b> Storyteller</p>
+    </main>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Close">×</button>
+      <h2 id="title"></h2>
+      <section></section>
+    </dialog>
+  </body>
+</html>

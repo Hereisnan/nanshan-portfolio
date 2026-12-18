@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 34 156 156" color="#201e1b" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"><style>#eyes{transform-box:fill-box;animation:blink 3.7s infinite;transform-origin:center}
+@keyframes blink{0%,44%,49%,100%{transform:none}46%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){#eyes{animation:none}}</style><g id="body">
+<path fill="#ee5039" d="M106 99C76 84 103 55 136 48Q133 40 137 39Q141 37 143 47C176 39 194 52 187 70Z"/>
+<path d="M105 79Q108 69 119 64" stroke="#fffefa" stroke-width="3"/>
+<path fill="#fffefa" d="M103 135C88 94 121 65 158 63C203 59 223 89 232 118C237 132 252 148 241 159C235 165 226 157 222 163C216 176 207 186 194 179C184 173 181 163 172 166C161 170 157 188 143 184C130 181 134 166 125 163C115 160 108 176 99 167Q92 161 103 135Z"/>
+<g id="eyes" fill="currentColor" stroke="none"><ellipse cx="149" cy="117" rx="3.7" ry="6.4"/><ellipse cx="189" cy="114" rx="3.6" ry="6.1"/></g>
+<path d="M165 125Q170 131 175 124" stroke-width="2.6"/>
+<path d="M130 128l-3 6m10-7-3 6m68-10-3 6m10-7-3 6" stroke="#ed624b" stroke-width="2.6"/>
+</g>
+</svg>
