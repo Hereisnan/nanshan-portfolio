@@ -8,7 +8,7 @@
     <script defer src="script.js"></script>
     <script defer src="mascot.js"></script>
   </head>
-  <body>
+  <body id="top">
     <nav>
       <div id="group">
         <button id="trigger" aria-expanded="false" aria-controls="menu">
@@ -24,7 +24,8 @@
         </button>
         <div id="menu" hidden></div>
       </div>
-      <button>Commissions</button><button>Contact Me</button>
+      <a href="#commissions">Commissions</a>
+      <button>Contact Me</button>
     </nav>
     <main>
       <button id="pet" aria-label="Make Nanshan’s mascot jump">
@@ -72,8 +73,22 @@
             /></svg></span> -->
       </h1>
       <p class="tag">Programmer <b>/</b> Creator <b>/</b> Storyteller</p>
+      <a class="scroll-cue" href="#commissions" aria-label="Scroll to commissions">
+        <svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true">
+          <path d="M2 2 Q8 9 12 12 Q16 9 22 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </a>
     </main>
+    <section id="commissions" aria-labelledby="commission-heading" tabindex="-1">
+      <div class="commission-copy">
+        <h2 id="commission-heading">Commissions <em>opening soon!</em></h2>
+        <p>I’ll share pricing and how to request an illustration here.</p>
+      </div>
+      <img src="assets/images/halloween.webp" width="1440" height="1024"
+        alt="Six kids dressed up for Halloween as a traffic cone, a ghost, an astronaut, a pumpkin, a sandwich and an angel." />
+    </section>
     <footer class="copyright">
+      <a href="#top">Back to top ↑</a>
       © 2026 Nanshan. All rights reserved.
       <a href="https://github.com/Hereisnan/nanshan-portfolio#copyright-and-permissions">Usage &amp; permissions</a>
     </footer>

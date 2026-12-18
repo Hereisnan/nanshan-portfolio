@@ -39,9 +39,6 @@ const pages = {
       "An experiment in After Effects with falling snow and a color-changing title.",
     ],
   ],
-  Commissions: [
-    ["Illustration", "Commission details and availability are coming soon."],
-  ],
   "Contact Me": [["Hi, all!", "Email:zishan.sierra@gmail.com. VGen:https://vgen.co/Nanshan"]],
 };
 Object.keys(pages)
@@ -90,9 +87,9 @@ $("nav").onclick = (e) => {
   if (menu.contains(b)) trigger.focus();
   show(false);
   $("#title").textContent = b.textContent;
-  $("section").replaceChildren();
+  $("dialog section").replaceChildren();
   if (b.textContent.trim() === "Contact Me") {
-    $("section").innerHTML = `
+    $("dialog section").innerHTML = `
       <div class="contact-content">
 
         <h3>Happy Winter Days!❅</h3>
@@ -143,7 +140,7 @@ $("nav").onclick = (e) => {
       p = document.createElement("p");
     h.textContent = name;
     p.textContent = info;
-    $("section").append(h, p);
+    $("dialog section").append(h, p);
   }
   box.showModal();
 };

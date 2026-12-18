@@ -252,13 +252,8 @@ dialog p {
   border-radius: 4px;
 }
 
-body {
-  position: relative;
-}
 .copyright {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 0 12px 12px;
+  padding: 16px 12px;
   text-align: center;
   font-size: 14px;
   line-height: 1.4;
@@ -272,4 +267,65 @@ body {
 }
 .copyright a:hover {
   color: #ba3926;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+nav > a, .scroll-cue {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+nav > a:hover, .scroll-cue:hover { color: #c83724; }
+a:focus-visible { outline: 2px dashed var(--red); outline-offset: 4px; }
+main { position: relative; }
+.scroll-cue {
+  position: absolute;
+  bottom: 2svh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+}
+#commissions {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fff5df;
+}
+.commission-copy {
+  position: relative;
+  z-index: 1;
+  margin: auto 0;
+  padding: 6svh 18px 3svh;
+}
+#commission-heading {
+  font-size: clamp(38px, min(5vw, 8svh), 78px);
+  line-height: 1.06;
+  margin: 0 0 16px;
+}
+#commission-heading em {
+  display: inline-block;
+  color: #c43b26;
+}
+.commission-copy p {
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.4;
+  max-width: 36em;
+  margin: auto;
+  text-wrap: balance;
+}
+#commissions img {
+  display: block;
+  width: min(100%, 135svh);
+  height: auto;
+  margin-top: max(-17vw, -22.95svh);
+}
+@media (max-width: 600px) {
+  #commission-heading em { display: block; }
+  .commission-copy { padding-top: 10svh; }
 }
