@@ -8,6 +8,11 @@ const $ = (s) => document.querySelector(s),
 const pages = {
   "Game Development": [
     [
+      "That Day I Had Three Dreams",
+      "A pixel art narrative game in development. Three dreams lead an artist through memories as she writes Moon Boat.",
+      "three-dreams.html",
+    ],
+    [
       "Branching RPG",
       "A Unity dialogue prototype where choices change your wisdom and courage, opening up new paths.",
     ],
@@ -135,10 +140,17 @@ $("nav").onclick = (e) => {
     box.showModal();
     return;
   }
-  for (let [name, info] of pages[b.textContent]) {
+  for (let [name, info, href] of pages[b.textContent]) {
     let h = document.createElement("h3"),
       p = document.createElement("p");
-    h.textContent = name;
+    if (href) {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = name;
+      h.append(link);
+    } else {
+      h.textContent = name;
+    }
     p.textContent = info;
     $("dialog section").append(h, p);
   }

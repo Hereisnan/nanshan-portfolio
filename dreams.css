@@ -1,0 +1,92 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #28213d;
+  color: #fff6e9;
+  font: clamp(17px,1.36vw,21px)/1.6 "Book Antiqua","Palatino Linotype",Palatino,Georgia,serif;
+  letter-spacing: .045em;
+  text-shadow: 0 1px 4px #170f24;
+}
+.landscape, .landscape div, img, .scene i, .poses div {image-rendering: pixelated}
+.landscape {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #2c2030 url(assets/dreams/sky.webp) 36% 0 / max(100%, 115vh) auto no-repeat;
+  pointer-events: none;
+}
+.landscape div {
+  height: 100%;
+  background: linear-gradient(90deg,#23121a33,#23121a55 44%,#221626bc 55%,#24182399),
+    url(assets/dreams/trees.webp) bottom center / auto 46% repeat-x,
+    url(assets/dreams/mountains.webp) bottom center / 100% 82% no-repeat,
+    linear-gradient(transparent 28%,#301f20 58%);
+}
+header,footer,main {width: min(88%, 1320px); margin: auto}
+header,footer {display:flex;justify-content:space-between;padding: 1.6rem 0;font-size:.88em}
+a,em,blockquote {color: #ffda99}
+a {text-decoration:none}
+a:hover {text-decoration:underline;text-underline-offset:5px}
+h1,h2,blockquote {font-weight:400;line-height:1.22;letter-spacing:.055em;margin:0 0 .45em}
+h1 {font-size:clamp(29px,2.55vw,42px)}
+h2,blockquote {font-size:1.38em}
+p {margin:0 0 .8em}
+p+h2 {margin-top:1.5em}
+section {padding:clamp(55px,10vh,130px) 0}
+.intro,.structure,.origin,.prototype {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6%}
+.intro {padding:4vh 0 9vh;row-gap:9vh;min-height:calc(100svh - 84px)}
+.scene {position:relative;container-type:inline-size}
+.room {position:relative;aspect-ratio:124/172;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 90.7%,48.39% 90.7%,48.39% 100%,12.9% 100%,12.9% 90.7%,0 90.7%)}
+.room img {display:block;width:258.065%;position:absolute;left:-124.194%;top:-15.116%}
+.scene .room {width:67%;margin:auto}
+.scene i {position:absolute;background-image:url(assets/dreams/tilemap.webp);background-repeat:no-repeat;background-size:104cqw 120cqw}
+.guitar {width:7cqw;height:16cqw;background-position:-33cqw -72cqw;left:2%;top:9%}
+.pictures {width:8cqw;height:16cqw;background-position:-96cqw -48cqw;left:3%;top:51%}
+.shelf {width:16cqw;height:24cqw;background-position:-40cqw -64cqw;right:-6%;bottom:-4%}
+.desk {width:24cqw;height:11cqw;background-position:-80cqw -77cqw;left:3%;bottom:-22%}
+.themes {grid-column:1/-1;margin-left:22%}
+.themes h2 {margin-bottom:.2em}
+.structure,.origin,.light,.prototype {position:relative;isolation:isolate}
+section:not(.intro)::before {content:"";position:absolute;inset:0 -6%;background:radial-gradient(ellipse closest-side,#211727bf,transparent);z-index:-1}
+.poses div {background:url(assets/images/artist-sprite.png) 0 0/133.333% auto;aspect-ratio:6/1}
+.poses div:nth-child(2) {background-position-y:28.571%}
+.poses div:nth-child(3) {background-position-y:42.857%}
+.light p {max-width:66ch}
+.sequence {display:grid;grid-template-columns:repeat(5,1fr);gap:2vw;margin-top:3rem}
+.origin img {width:80%;justify-self:center}
+.prototype {grid-template-columns: 1fr 1.4fr; width:min(100%,960px);margin:auto}
+figure {margin:0;text-align:center}
+video {display:block;width:100%;max-height:72svh;background:#171322}
+figcaption {font-size:.82em;margin-top:.6em}
+@media(max-width:850px) {
+  .intro,.structure,.origin,.prototype {grid-template-columns:100%;gap:32px}
+  .intro {padding-top:1rem}
+  .scene {width:min(95%,470px);margin:auto}
+  .desk {display:none}
+  .themes {margin:0}
+  .sequence {grid-template-columns:repeat(6,1fr);gap:16px 8px}
+  .sequence .room {grid-column:span 2}
+  .sequence .room:nth-child(4) {grid-column:2/span 2}
+  .poses,.origin img,figure {width:min(100%,460px);margin:auto}
+  .landscape div {background-size:auto,auto 43%,auto 75%,auto;background-color:#130e2255}
+  header,footer {font-size:14px;letter-spacing:.02em}
+  section {padding:40px 0}
+}
+@media(min-width: 1050px) {
+  header {position:relative}
+  header::before,header::after {
+    content:"";
+    position:absolute;
+    top:0;
+    left:17%;
+    width:14vw;
+    height:2.35vw;
+    background:url(assets/dreams/tilemap.webp) -17.5vw -21vw /45.5vw 52.5vw;
+    image-rendering:pixelated;
+    filter:drop-shadow(0 2px 6px #ffd98599);
+  }
+  header::after {left:auto;right:19%}
+}
+@media(max-width:850px) {
+  .landscape::after {content:"";position:absolute;inset:0;background:#1a102845}
+}
