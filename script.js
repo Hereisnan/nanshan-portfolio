@@ -175,3 +175,39 @@ $("#close").onclick = () => box.close();
 box.onclick = (e) => {
   if (e.target === box) box.close();
 };
+
+// Keep both directions in sync with the visible part of the next section.
+function setupScrollFade() {
+  const intro = $("main");
+  const commissions = $("#commissions");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let pending = false;
+
+  function fade(start, end, progress) {
+    const t = Math.min(1, Math.max(0, (progress - start) / (end - start)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function render() {
+    pending = false;
+    const progress = 1 - commissions.getBoundingClientRect().top / innerHeight;
+    const hideCue = progress >= 0.12;
+    intro.toggleAttribute("data-cue-hidden", hideCue);
+    intro.style.setProperty("--cue-opacity", reduced.matches ? 1 : 1 - fade(0, 0.12, progress));
+    intro.style.setProperty("--intro-opacity", reduced.matches ? 1 : 1 - fade(0.03, 0.5, progress));
+    commissions.style.setProperty("--section-opacity", reduced.matches ? 1 : fade(0.12, 0.6, progress));
+  }
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(render);
+  }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("pageshow", schedule);
+  reduced.addEventListener("change", schedule);
+  render();
+}
+setupScrollFade();

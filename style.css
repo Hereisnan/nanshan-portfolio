@@ -345,3 +345,8 @@ dialog h3 a {
   text-decoration-thickness: 1px;
 }
 dialog h3 a:hover { color: #84210f; }
+
+main > :is(#pet, h1, .tag) { opacity: var(--intro-opacity, 1); }
+.scroll-cue { opacity: var(--cue-opacity, 1); }
+main[data-cue-hidden] .scroll-cue { visibility: hidden; }
+#commissions { opacity: var(--section-opacity, 1); }
