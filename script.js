@@ -13,6 +13,11 @@ const pages = {
       "three-dreams.html",
     ],
     [
+      "Moon Boat",
+      "A hand-drawn point-and-click adventure about a writer, a photographer, and a story they make together about the stars.",
+      "moon-boat.html",
+    ],
+    [
       "Branching RPG",
       "A Unity dialogue prototype where choices change your wisdom and courage, opening up new paths.",
     ],

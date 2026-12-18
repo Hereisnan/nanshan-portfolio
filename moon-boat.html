@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moon Boat — Nanshan</title>
+  <link rel="stylesheet" href="moon-boat.css">
+</head>
+<body id="top">
+<header><a href="./">← Nanshan</a><a href="#film">Watch the prototype ↓</a></header>
+<main>
+  <section class="cover">
+    <div class="title">
+      <small>2D narrative game &nbsp; ✦ &nbsp; Design prototype</small>
+      <h1>Moon Boat</h1>
+      <blockquote>“That day I fell into a river and came across a moon boat.”</blockquote>
+      <a href="#paper">Explore the design ↓</a>
+    </div>
+    <div class="pair">
+      <img class="moon" src="assets/moon/moon-example.webp" alt="">
+      <img class="writer" src="assets/moon/moon-boat-Zinan-1.webp" alt="Zinan carrying an orange notebook, with her dog">
+      <img class="camera" src="assets/moon/moon-boat-Fangxun-1.webp" alt="Her companion in blue holding a camera">
+    </div>
+  </section>
+  <section class="paper" id="paper">
+    <div class="sketches">
+      <img src="assets/moon/moon-boat-Zinan-2.webp" alt="Zinan in warm brown and orange">
+      <article>
+        <small>01 &nbsp; / &nbsp; Character design</small>
+        <h2>Paper and ink</h2>
+        <p>I drew the first sketches for <i>Moon Boat</i> years ago, when I was learning to use a dip pen. I wanted to keep the feel of ink on paper as the drawings became a game.</p>
+        <p>One character carries a notebook. The other carries a camera. Together they explore the world and make a story about the stars.</p>
+        <p>I kept the warm oranges of my early drawings for the writer and gave the photographer a complementary blue.</p>
+        <div class="palette" aria-label="Character colors"></div>
+      </article>
+      <img src="assets/moon/moon-boat-Fangxun-2.webp" alt="The photographer in blue with a yellow shoulder bag">
+    </div>
+  </section>
+  <section class="design">
+    <article>
+      <small>02 &nbsp; / &nbsp; Title screen</small>
+      <h2>A door or a window?</h2>
+      <p>In my first layout, the words “Moon” and “Boat” sat on opposite sides of the white rectangle. It looked like a space between words. Moving the title to the left gave the doorway a place of its own.</p>
+      <p>Clicking the chair replaces the menu with a speech bubble. For a moment, the title screen becomes a page in a storybook.</p>
+    </article>
+    <figure>
+      <img id="screen" src="assets/moon/scene-3.webp" alt="Title screen with a white doorway above waves and an armchair">
+      <figcaption>
+        <button aria-pressed="true" data-frame="3" data-alt="Title screen with a white doorway above waves and an armchair">Menu</button>
+        <button aria-pressed="false" data-frame="17" data-alt="Dialogue above the chair takes the place of the menu">Chair dialogue</button>
+        <button aria-pressed="false" data-frame="22" data-alt="The doorway opens onto a drawing of the river and moon">Enter</button>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="world">
+    <small>03 &nbsp; / &nbsp; Interaction design</small>
+    <h2>Inside the story</h2>
+    <div class="spread">
+      <article><img src="assets/moon/scene-29.webp" alt="Zinan beside the sleeping dog in a hand-drawn room">
+        <h3>The room</h3><p>In the side-scrolling room, ink outlines hint at what you can click. Characters, objects and speech bubbles share the same cut-paper edges.</p></article>
+      <article><img src="assets/moon/scene-63.webp" alt="A selected photograph of a dog and its description inside a filmstrip">
+        <h3>The camera</h3><p>You play as the photographer, so the camera doubles as your inventory. Choose a photograph to see what you collected and read the memory attached to it.</p></article>
+      <article><img src="assets/moon/chapters.webp" alt="Seven chapters arranged like stars above the moon">
+        <h3>The constellation</h3><p>I mapped the chapters across the night sky. Each star marks a point in the story, with a hand-lettered chapter number beside it.</p></article>
+    </div>
+  </section>
+  <section id="film">
+    <small>04 &nbsp; / &nbsp; Prototype walkthrough</small>
+    <h2>Moon Boat in motion</h2>
+    <video controls playsinline preload="metadata" poster="assets/moon/scene-3.webp" aria-label="Moon Boat prototype walkthrough" src="assets/moon/moon-boat.mp4"></video>
+  </section>
+</main>
+<footer><a href="./">← Nanshan’s portfolio</a><a href="#top">Back to top ↑</a></footer>
+<script>
+  const screenImage = document.querySelector("#screen");
+  const frames = document.querySelectorAll("[data-frame]");
+  frames.forEach(button => button.addEventListener("click", () => {
+    screenImage.src = "assets/moon/scene-" + button.dataset.frame + ".webp";
+    screenImage.alt = button.dataset.alt;
+    frames.forEach(item => item.setAttribute("aria-pressed", item === button));
+  }));
+</script>
+</body>
+</html>
