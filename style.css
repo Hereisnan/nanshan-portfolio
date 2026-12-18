@@ -304,7 +304,7 @@ main { position: relative; }
   position: relative;
   z-index: 1;
   margin: auto 0;
-  padding: 6svh 18px 3svh;
+  padding: max(46px, 6svh) 18px 3svh;
 }
 #commission-heading {
   font-size: clamp(38px, min(5vw, 8svh), 78px);
@@ -336,7 +336,7 @@ main { position: relative; }
 }
 @media (max-width: 600px) {
   #commission-heading em { display: block; }
-  .commission-copy { padding-top: 10svh; }
+  .commission-copy { padding-top: max(46px, 10svh); }
 }
 
 dialog h3 a {
@@ -348,5 +348,11 @@ dialog h3 a:hover { color: #84210f; }
 
 main > :is(#pet, h1, .tag) { opacity: var(--intro-opacity, 1); }
 .scroll-cue { opacity: var(--cue-opacity, 1); }
-main[data-cue-hidden] .scroll-cue { visibility: hidden; }
-#commissions { opacity: var(--section-opacity, 1); }
+[data-cue-hidden] .scroll-cue { visibility: hidden; }
+.cue-up {
+  top: clamp(0px, 3svh - 22px, 2svh);
+  bottom: auto;
+  z-index: 2;
+}
+.cue-up svg { transform: rotate(180deg); }
+#commissions { position: relative; opacity: var(--section-opacity, 1); }

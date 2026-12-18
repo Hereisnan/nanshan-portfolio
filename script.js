@@ -191,9 +191,11 @@ function setupScrollFade() {
   function render() {
     pending = false;
     const progress = 1 - commissions.getBoundingClientRect().top / innerHeight;
-    const hideCue = progress >= 0.12;
+    const hideCue = progress >= 0.5;
+    commissions.toggleAttribute("data-cue-hidden", progress <= 0.6);
+    commissions.style.setProperty("--cue-opacity", reduced.matches ? 1 : fade(0.6, 0.82, progress));
     intro.toggleAttribute("data-cue-hidden", hideCue);
-    intro.style.setProperty("--cue-opacity", reduced.matches ? 1 : 1 - fade(0, 0.12, progress));
+    intro.style.setProperty("--cue-opacity", reduced.matches ? 1 : 1 - fade(0.30, 0.5, progress));
     intro.style.setProperty("--intro-opacity", reduced.matches ? 1 : 1 - fade(0.03, 0.5, progress));
     commissions.style.setProperty("--section-opacity", reduced.matches ? 1 : fade(0.12, 0.6, progress));
   }
