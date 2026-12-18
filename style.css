@@ -290,6 +290,9 @@ main { position: relative; }
   width: 44px;
 }
 #commissions {
+  /* Fill wide screens and crop the sides on portrait screens. */
+  --art-width: max(100vw, min(145svh, 275vw));
+  overflow: clip;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -321,9 +324,15 @@ main { position: relative; }
 }
 #commissions img {
   display: block;
-  width: min(100%, 135svh);
+  width: var(--art-width);
+  flex: none;
   height: auto;
-  margin-top: max(-17vw, -22.95svh);
+  /* The top 26% of the source image is transparent. */
+  margin-top: calc(-0.18 * var(--art-width));
+}
+@media (max-aspect-ratio: 9/10) {
+  /* The cropped center has more space above the characters. */
+  #commissions img { margin-top: calc(-0.27 * var(--art-width)); }
 }
 @media (max-width: 600px) {
   #commission-heading em { display: block; }
